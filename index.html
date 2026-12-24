@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101210" />
+    <meta name="description" content="A special message for my younger siblings." />
+    <title>A Message for You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light-acid" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light-pink" aria-hidden="true"></div>
+    <main id="home" class="page-shell">
+      <section
+        class="view home-view is-active"
+        id="home-view"
+        aria-labelledby="welcome-title"
+      >
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span>AN TUMAWA BUANG</span>
+            <button class="eyebrow-mark gift-inbox-button" id="gift-inbox-button" type="button">
+              ↘ CHRISTMAS GIFT NI KUYA KENT
+            </button>
+          </p>
+          <h1 id="welcome-title">
+            WAZZUP,<br /><span>MA NEGGA'S</span>
+          </h1>
+          <p class="subtitle">This message is meant only for the person who has the link. Please keep it private because it contains personal information.</p>
+        </div>
+
+        <section class="name-section" aria-labelledby="name-heading">
+          <div class="section-heading">
+            <h2 id="name-heading">WHO ARE YOU?</h2>
+          </div>
+          <div
+            class="name-list"
+            id="name-list"
+            aria-label="Choose your name"
+          ></div>
+          <p class="tiny-note">Tap your name to open your message.</p>
+        </section>
+      </section>
+
+      <section
+        class="view welcome-view"
+        id="welcome-view"
+        aria-live="polite"
+        aria-labelledby="personal-title"
+        hidden
+      >
+        <div class="personal-content">
+          <div class="personal-stamp" aria-hidden="true">
+            <span>FOR</span>
+            <strong id="stamp-name">YOU</strong>
+            <span>NA DI NALILIGO</span>
+          </div>
+          <h1 id="personal-title">
+            Hoy, <span id="personal-name">meroi</span><span class="personal-bang">!</span>
+          </h1>
+          <img class="personal-photo" id="personal-photo" src="" alt="" hidden />
+          <p class="funny-message" id="funny-message"></p>
+          <button class="back-button" id="back-button" type="button">
+            <span aria-hidden="true">←</span> return
+          </button>
+          <button class="reply-button" id="reply-button" type="button">
+            Leave a message <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <dialog class="passkey-dialog" id="passkey-dialog" aria-labelledby="passkey-title">
+      <form id="passkey-form" class="passkey-form">
+        <p class="passkey-kicker">PRIVATE MESSAGE</p>
+        <h2 id="passkey-title">Ano nak last message?</h2>
+        <p class="passkey-person">For <strong id="passkey-name"></strong></p>
+        <label for="passkey-input">Enter the passkey</label>
+        <input
+          id="passkey-input"
+          name="passkey"
+          type="password"
+          autocomplete="off"
+          placeholder="Your word"
+          required
+        />
+        <p class="passkey-error" id="passkey-error" role="alert"></p>
+        <div class="passkey-actions">
+          <button id="cancel-passkey" type="button" class="passkey-cancel">Cancel</button>
+          <button type="submit" class="passkey-submit">Open message</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="reply-dialog" id="reply-dialog" aria-labelledby="reply-title">
+      <form id="reply-form" class="reply-form">
+        <p class="reply-kicker">YOUR REPLY</p>
+        <h2 id="reply-title">Write anything you want</h2>
+        <p class="reply-person">Message for Kent from <strong id="reply-name"></strong></p>
+        <label for="reply-input">Your message</label>
+        <textarea
+          id="reply-input"
+          name="reply"
+          rows="10"
+          autocomplete="off"
+          placeholder="Type your message here..."
+          required
+        ></textarea>
+        <p class="reply-status" id="reply-status" role="status"></p>
+        <div class="reply-actions">
+          <button id="cancel-reply" type="button" class="reply-cancel">Cancel</button>
+          <button type="submit" class="reply-submit">Save message</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="inbox-dialog" id="inbox-dialog" aria-labelledby="inbox-title">
+      <div class="inbox-panel">
+        <p class="inbox-kicker">PRIVATE INBOX</p>
+        <h2 id="inbox-title">Mga mensahe nira</h2>
+        <div class="inbox-list" id="inbox-list"></div>
+        <div class="inbox-actions">
+          <button id="close-inbox" type="button" class="inbox-close">Close</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="inbox-lock-dialog" id="inbox-lock-dialog" aria-labelledby="inbox-lock-title">
+      <form id="inbox-lock-form" class="inbox-lock-form">
+        <p class="inbox-lock-kicker">PRIVATE INBOX</p>
+        <h2 id="inbox-lock-title">Enter the password</h2>
+        <label for="inbox-password">Password</label>
+        <input
+          id="inbox-password"
+          name="password"
+          type="password"
+          autocomplete="off"
+          placeholder="Enter password"
+          required
+        />
+        <p class="inbox-lock-error" id="inbox-lock-error" role="alert"></p>
+        <div class="inbox-lock-actions">
+          <button id="cancel-inbox-lock" type="button" class="inbox-lock-cancel">Cancel</button>
+          <button type="submit" class="inbox-lock-submit">Unlock</button>
+        </div>
+      </form>
+    </dialog>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+  </body>
+</html>
