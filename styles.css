@@ -446,6 +446,8 @@ h1 > span:first-of-type {
   color: #c3c6bc;
   font-size: clamp(18px, 2.2vw, 23px);
   line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .back-button {
@@ -1039,10 +1041,10 @@ h1 > span:first-of-type {
   }
 
   .personal-photo {
-    top: 50px;
-    right: 32px;
-    width: 84px;
-    height: 84px;
+    top: 56px;
+    right: 22px;
+    width: 108px;
+    height: 108px;
   }
 
   .reply-button {
